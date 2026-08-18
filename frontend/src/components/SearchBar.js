@@ -7,6 +7,7 @@ export default function SearchBar({ onSearch }) {
     const [search, setSearch] = useState("");
 
     function handleSearch(e) {
+
         const value = e.target.value;
 
         setSearch(value);

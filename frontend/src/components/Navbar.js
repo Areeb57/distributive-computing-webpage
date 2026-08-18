@@ -1,16 +1,13 @@
 import SearchBar from "./SearchBar";
-import CreateButton from "./CreateButton";
 
-export default function Navbar({ onCreateDocument }) {
+export default function Navbar({ onSearch }) {
 
     return (
         <header className="navbar">
 
-            <SearchBar />
-
-            {/* <CreateButton
-                onCreateDocument={onCreateDocument}
-            /> */}
+            <SearchBar
+                onSearch={onSearch}
+            />
 
             <div className="profile">
                 👤 User

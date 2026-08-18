@@ -336,3 +336,65 @@ body {
 
   outline: none;
 }
+
+/* file card */
+.file-card {
+  position: relative;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  cursor: pointer;
+}
+
+.file-main {
+  min-height: 130px;
+}
+
+.file-menu-container {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.file-menu-button {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.file-menu {
+  position: absolute;
+  right: 0;
+  top: 35px;
+
+  width: 150px;
+
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+  padding: 5px;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+  z-index: 20;
+}
+
+.file-menu button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+
+  padding: 10px;
+
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.file-menu button:hover {
+  background: #f2f2f2;
+}

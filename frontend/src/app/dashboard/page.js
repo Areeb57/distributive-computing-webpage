@@ -30,6 +30,58 @@ export default function Dashboard() {
         setSelectedFile(file);
     }
 
+    function renameFile(file) {
+
+        const newName = window.prompt(
+            "Enter a new file name:",
+            file.name
+        );
+
+        if (!newName || newName.trim() === "") {
+            return;
+        }
+
+        setFiles((previousFiles) =>
+            previousFiles.map((currentFile) =>
+                currentFile.id === file.id
+                    ? {
+                        ...currentFile,
+                        name: newName.trim(),
+                        updatedAt: new Date()
+                    }
+                    : currentFile
+            )
+        );
+    }
+
+    function toggleStar(file) {
+
+        setFiles((previousFiles) =>
+            previousFiles.map((currentFile) =>
+                currentFile.id === file.id
+                    ? {
+                        ...currentFile,
+                        isStarred: !currentFile.isStarred
+                    }
+                    : currentFile
+            )
+        );
+    }
+
+    function deleteFile(file) {
+
+        setFiles((previousFiles) =>
+            previousFiles.map((currentFile) =>
+                currentFile.id === file.id
+                    ? {
+                        ...currentFile,
+                        isDeleted: true
+                    }
+                    : currentFile
+            )
+        );
+    }
+
     function saveFile(updatedFile) {
 
         setFiles((previousFiles) =>
@@ -68,8 +120,11 @@ export default function Dashboard() {
                     </div>
 
                     <FileGrid
-                        files={files}
+                        files={files.filter((file) => !file.isDeleted)}
                         onOpenFile={openFile}
+                        onRenameFile={renameFile}
+                        onStarFile={toggleStar}
+                        onDeleteFile={deleteFile}
                     />
                 </>
 

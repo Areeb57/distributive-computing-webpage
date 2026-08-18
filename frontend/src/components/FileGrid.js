@@ -1,6 +1,12 @@
 import FileCard from "./FileCard";
 
-export default function FileGrid({ files, onOpenFile }) {
+export default function FileGrid({
+    files,
+    onOpenFile,
+    onRenameFile,
+    onStarFile,
+    onDeleteFile
+}) {
 
     if (files.length === 0) {
         return (
@@ -15,11 +21,16 @@ export default function FileGrid({ files, onOpenFile }) {
         <div className="file-grid">
 
             {files.map((file) => (
+
                 <FileCard
                     key={file.id}
                     file={file}
                     onOpen={onOpenFile}
+                    onRename={onRenameFile}
+                    onStar={onStarFile}
+                    onDelete={onDeleteFile}
                 />
+
             ))}
 
         </div>
