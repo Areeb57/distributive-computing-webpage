@@ -1,43 +1,26 @@
-"use client";
-
-import { useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import Navbar from "@/components/Navbar";
+import { FileProvider } from "@/context/FileContext";
 
 export default function DashboardLayout({ children }) {
 
-    const [files, setFiles] = useState([]);
-
-    function createDocument() {
-
-        const newFile = {
-            id: Date.now(),
-            name: "Untitled Document",
-            content: "",
-            createdAt: new Date()
-        };
-
-        setFiles((previousFiles) => [
-            ...previousFiles,
-            newFile
-        ]);
-    }
-
     return (
-        <div className="dashboard">
+        <FileProvider>
 
-            <Sidebar />
+            <div className="dashboard">
 
-            <main className="main">
+                <Sidebar />
 
-                <Navbar
-                    onCreateDocument={createDocument}
-                />
+                <main className="main">
 
-                {children}
+                    <Navbar />
 
-            </main>
+                    {children}
 
-        </div>
+                </main>
+
+            </div>
+
+        </FileProvider>
     );
 }
