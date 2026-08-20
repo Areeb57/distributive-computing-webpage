@@ -1,18 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useFiles } from "@/context/FileContext";
 
-export default function SearchBar({ onSearch }) {
+export default function SearchBar() {
 
-    const [search, setSearch] = useState("");
+    const { searchTerm, setSearchTerm } = useFiles();
 
     function handleSearch(e) {
-
-        const value = e.target.value;
-
-        setSearch(value);
-
-        onSearch(value);
+        setSearchTerm(e.target.value);
     }
 
     return (
@@ -23,10 +18,10 @@ export default function SearchBar({ onSearch }) {
             <input
                 type="text"
                 placeholder="Search files..."
-                value={search}
+                value={searchTerm}
                 onChange={handleSearch}
             />
 
         </div>
     );
-}
+}

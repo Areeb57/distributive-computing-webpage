@@ -1,16 +1,16 @@
-"use client";
-
 import SearchBar from "./SearchBar";
-import { useFiles } from "@/context/FileContext";
+// import CreateButton from "./CreateButton";
 
-export default function Navbar() {
-
-    const { setSearchTerm } = useFiles();
+export default function Navbar({ onCreateDocument }) {
 
     return (
         <header className="navbar">
 
-            <SearchBar onSearch={setSearchTerm} />
+            <SearchBar />
+
+            {/* <CreateButton
+                onCreateDocument={onCreateDocument}
+            /> */}
 
             <div className="profile">
                 👤 User

@@ -9,8 +9,6 @@ export function FileProvider({ children }) {
     const [files, setFiles] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
 
-    // your createDocument, saveFile, renameFile,
-    // toggleStar, deleteFile, etc. functions stay here
     function createDocument() {
 
         const newFile = {
@@ -28,6 +26,111 @@ export function FileProvider({ children }) {
             newFile
         ]);
     }
+
+    function openFile(file) {
+
+        const updatedFile = {
+            ...file,
+            updatedAt: new Date()
+        };
+
+        setFiles((previousFiles) =>
+            previousFiles.map((currentFile) =>
+                currentFile.id === file.id
+                    ? updatedFile
+                    : currentFile
+            )
+        );
+
+        return updatedFile;
+    }
+
+    function saveFile(updatedFile) {
+
+        setFiles((previousFiles) =>
+            previousFiles.map((file) =>
+                file.id === updatedFile.id
+                    ? updatedFile
+                    : file
+            )
+        );
+    }
+
+    function renameFile(file) {
+
+        const newName = window.prompt(
+            "Enter a new file name:",
+            file.name
+        );
+
+        if (!newName || newName.trim() === "") {
+            return;
+        }
+
+        setFiles((previousFiles) =>
+            previousFiles.map((currentFile) =>
+                currentFile.id === file.id
+                    ? {
+                        ...currentFile,
+                        name: newName.trim(),
+                        updatedAt: new Date()
+                    }
+                    : currentFile
+            )
+        );
+    }
+
+    function toggleStar(file) {
+
+        setFiles((previousFiles) =>
+            previousFiles.map((currentFile) =>
+                currentFile.id === file.id
+                    ? {
+                        ...currentFile,
+                        isStarred: !currentFile.isStarred
+                    }
+                    : currentFile
+            )
+        );
+    }
+
+    function deleteFile(file) {
+
+        setFiles((previousFiles) =>
+            previousFiles.map((currentFile) =>
+                currentFile.id === file.id
+                    ? {
+                        ...currentFile,
+                        isDeleted: true
+                    }
+                    : currentFile
+            )
+        );
+    }
+
+    function restoreFile(file) {
+
+        setFiles((previousFiles) =>
+            previousFiles.map((currentFile) =>
+                currentFile.id === file.id
+                    ? {
+                        ...currentFile,
+                        isDeleted: false
+                    }
+                    : currentFile
+            )
+        );
+    }
+
+    function permanentlyDeleteFile(file) {
+
+        setFiles((previousFiles) =>
+            previousFiles.filter(
+                (currentFile) => currentFile.id !== file.id
+            )
+        );
+    }
+
     return (
         <FileContext.Provider
             value={{
